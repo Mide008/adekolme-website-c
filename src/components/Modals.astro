@@ -1,0 +1,73 @@
+---
+// src/components/Modals.astro
+import { Icon } from 'astro-icon/components';
+import { company } from '../data/site';
+---
+
+<dialog class="modal" id="modal-contact" aria-labelledby="contact-title">
+  <div class="modal-panel">
+    <div class="modal-top">
+      <div>
+        <h2 class="h3 display" id="contact-title">Tell us the sector and the site.</h2>
+        <p class="body-soft" style="margin-top:10px">Call or email. We will take it from there.</p>
+      </div>
+      <button class="icon-btn" type="button" data-modal-close aria-label="Close"><Icon name="ph:x-light" /></button>
+    </div>
+    <ul class="contact-rows">
+      <li>
+        <a href={`tel:${company.phoneRaw}`} class="crow"><Icon name="ph:phone-light" /><span><small>Call</small>{company.phone}</span></a>
+        <button class="copy" type="button" data-copy={company.phone} aria-label="Copy phone number"><Icon name="ph:copy-light" /></button>
+      </li>
+      <li>
+        <a href={`mailto:${company.emailSales}`} class="crow"><Icon name="ph:envelope-simple-light" /><span><small>Sales</small>{company.emailSales}</span></a>
+        <button class="copy" type="button" data-copy={company.emailSales} aria-label="Copy sales email"><Icon name="ph:copy-light" /></button>
+      </li>
+      <li>
+        <a href={`mailto:${company.emailInfo}`} class="crow"><Icon name="ph:envelope-simple-light" /><span><small>General</small>{company.emailInfo}</span></a>
+        <button class="copy" type="button" data-copy={company.emailInfo} aria-label="Copy general email"><Icon name="ph:copy-light" /></button>
+      </li>
+      <li>
+        <a href={company.mapUrl} target="_blank" rel="noopener" class="crow"><Icon name="ph:map-pin-light" /><span><small>Visit</small>{company.addressLines.join(', ')}</span></a>
+      </li>
+    </ul>
+    <p class="form-status" role="status" aria-live="polite" data-copy-status></p>
+  </div>
+</dialog>
+
+<dialog class="modal" id="modal-sector" aria-labelledby="sector-title">
+  <div class="modal-panel">
+    <div class="modal-top">
+      <div style="display:flex;align-items:center;gap:16px">
+        <span class="sector-icon" data-sector-icon></span>
+        <h2 class="h3 display" id="sector-title" data-sector-title></h2>
+      </div>
+      <button class="icon-btn" type="button" data-modal-close aria-label="Close"><Icon name="ph:x-light" /></button>
+    </div>
+    <div class="modal-body">
+      <dl>
+        <div><dt>The challenge</dt><dd data-sector-challenge></dd></div>
+        <div><dt>What we supply</dt><dd data-sector-supply></dd></div>
+      </dl>
+      <div class="modal-actions">
+        <a class="btn" href="/sectors/" data-sector-link>
+          <span>See the full sector page</span>
+          <span class="btn-dot"><Icon name="ph:arrow-up-right-light" /></span>
+        </a>
+        <button class="btn btn--ghost" type="button" data-modal-open="contact">
+          <span>Talk to us</span>
+          <span class="btn-dot"><Icon name="ph:phone-light" /></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="modal" id="modal-video" aria-label="Zenith Bank project film">
+  <div class="modal-panel wide">
+    <div class="modal-top">
+      <h2 class="h3 display">Zenith Bank, from the air</h2>
+      <button class="icon-btn" type="button" data-modal-close aria-label="Close"><Icon name="ph:x-light" /></button>
+    </div>
+    <div class="video-frame" data-video-frame></div>
+  </div>
+</dialog>

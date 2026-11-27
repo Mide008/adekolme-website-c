@@ -1,0 +1,89 @@
+---
+// src/layouts/Base.astro
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Modals from '../components/Modals.astro';
+import { company, sectors } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+}
+const { title, description, image = '/icon-512.png' } = Astro.props;
+const ogImage = new URL(image, Astro.site).href;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: company.name,
+  url: Astro.site?.href,
+  telephone: company.phoneRaw,
+  email: company.emailSales,
+  logo: new URL('/brand/adekolme-logo.png', Astro.site).href,
+  address: { '@type': 'PostalAddress', streetAddress: company.address, addressLocality: 'Ajah, Lagos', addressCountry: 'NG' },
+};
+
+const modalData = {
+  sectors: sectors.map(({ id, name, challenge, supply }) => ({ id, name, challenge, supply })),
+};
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark" class={import.meta.env.DEV ? 'is-dev' : ''}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#100d0a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#faf6f0" media="(prefers-color-scheme: light)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={company.name} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="color-scheme" content="dark light" />
+    <!-- Sets the theme and motion flags before first paint so there is no flash. -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        try {
+          var t = localStorage.getItem('theme');
+          if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          d.dataset.theme = t;
+        } catch (e) {
+          d.dataset.theme = 'dark';
+        }
+        d.classList.add('js');
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduce');
+      })();
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <Modals />
+    <script type="application/json" id="site-data" set:html={JSON.stringify(modalData)} />
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>
+<!--
+  Built by OmniCraft Studios for Adekolme Nigeria Limited, November 2026.
+  Motion layer: GSAP + ScrollTrigger, Lenis, Three.js hero (lazy). See README.md.
+-->

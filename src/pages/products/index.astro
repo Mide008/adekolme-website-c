@@ -1,0 +1,38 @@
+---
+// src/pages/products/index.astro
+import { Icon } from 'astro-icon/components';
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import NextCta from '../../components/NextCta.astro';
+import { products, categories } from '../../data/products';
+import { company, partner } from '../../data/site';
+---
+
+<Base
+  title="Products | Adekolme Nigeria Limited"
+  description="Smart keys, plugs, camlocks, cylinder locks, padlocks, activation units and sync stations. The Adekolme product range for access control and asset security in Nigeria."
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="display h1">Locks that keep <em>a record.</em></h1>
+      <p class="lede">{products.length} products across six families. All of them work with the same smart keys and the same management platform.</p>
+      <div class="hero-actions" style="margin-top:28px">
+        <a class="btn btn--ghost" href={company.catalogue} download><span>Download the catalogue</span><span class="btn-dot"><Icon name="ph:download-simple-light" /></span></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="filters" role="group" aria-label="Filter products">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      {categories.map((c) => <button type="button" data-filter={c.id} aria-pressed="false">{c.name}</button>)}
+      <span class="count" data-count aria-live="polite">{products.length} products</span>
+    </div>
+    <div class="pgrid">
+      {products.map((p) => <ProductCard product={p} />)}
+    </div>
+    <p class="partner-line" style="margin-top:56px">{partner.line} Lead times apply. Prices are confirmed in each quotation.</p>
+  </div>
+
+  <NextCta title="Not sure which products fit your site?" text="Tell us the sector and the site and we will recommend a set." href="/services/" label="How we work" />
+</Base>

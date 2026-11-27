@@ -1,0 +1,39 @@
+---
+// src/pages/terms.astro
+import Base from '../layouts/Base.astro';
+import { company } from '../data/site';
+---
+
+<Base title="Terms | Adekolme Nigeria Limited" description="Website terms of use and how Adekolme supplies products and services.">
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="display h1">Website and <em>supply terms.</em></h1>
+      <p class="lede">Last updated 26 November 2026.</p>
+    </div>
+  </section>
+  <div class="container legal">
+    <h2>Using this website</h2>
+    <p>This website is provided by {company.name} to describe our company, products and services. By using it you agree to these terms. If you do not agree, please do not use the site.</p>
+
+    <h2>Information and accuracy</h2>
+    <p>We take care to keep product information, codes and specifications correct, but they may change as manufacturers update their ranges. Nothing on this site is an offer. The price, specification and availability of any product are confirmed in a written quotation.</p>
+
+    <h2>Supply of products and services</h2>
+    <p>Orders are supplied under the terms stated in our written quotation and confirmed order. Lead times apply and are confirmed when you order. Padlocks in our range carry a one year warranty. Our trading terms are issued with every quotation, and you may ask for them at any time on {company.emailSales}.</p>
+
+    <h2>Intellectual property and trademarks</h2>
+    <p>The design, text, photography and video on this website belong to {company.name} or are used with permission. Yebotech, ABUS and other product or brand names shown on this site belong to their owners and appear here to identify the products we supply. You may not copy or reuse our content without written permission.</p>
+
+    <h2>Links</h2>
+    <p>This site may link to other websites. We do not control them and are not responsible for their content.</p>
+
+    <h2>Liability</h2>
+    <p>The site is provided as it is. To the extent the law allows, we are not liable for losses that arise from using it or relying on it. Nothing here limits liability that cannot be limited by law.</p>
+
+    <h2>Governing law</h2>
+    <p>These terms are governed by the laws of the Federal Republic of Nigeria, and the courts of Lagos State have jurisdiction over any dispute.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about these terms: {company.emailInfo}, {company.phone}.</p>
+  </div>
+</Base>

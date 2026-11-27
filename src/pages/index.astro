@@ -1,0 +1,221 @@
+---
+// src/pages/index.astro
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { hero, sectors, statement, keyFeatures, process, zenith, pillars, cta, company, partner } from '../data/site';
+import { products, featured, bySlug } from '../data/products';
+
+const statementWords = statement.split(' ');
+const reel = featured.map((s) => bySlug(s)!).filter(Boolean);
+const sectorMarquee = sectors.map((s) => ({ name: s.name, icon: s.icon }));
+const productMarquee = products.map((p) => p.name.split(',')[0]);
+---
+
+<Base
+  title="Adekolme Nigeria Limited | Smart locks, access control and integrated technology"
+  description="Smart security, asset accountability and intelligent access control for telecoms, banking, oil and gas, facility management, retail and logistics in Nigeria. Designed, supplied, installed and supported from Lagos."
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-stage" aria-hidden="true">
+      <div class="hero-glow"></div>
+      <canvas class="hero-canvas" id="hero-canvas"></canvas>
+    </div>
+    <div class="container">
+      <div class="hero-inner">
+        <h1 class="display h1" id="hero-title">
+          {hero.headline.map((w) => (
+            <Fragment>
+              <span class="word"><span class={hero.em.includes(w) ? 'accent-serif' : ''}>{w}</span></span>{' '}
+            </Fragment>
+          ))}
+        </h1>
+        <p class="lede" data-hero-fade>{hero.sub}</p>
+        <div class="hero-actions" data-hero-fade>
+          <button class="btn" type="button" data-modal-open="contact">
+            <span>{hero.primary}</span>
+            <span class="btn-dot"><Icon name="ph:phone-light" /></span>
+          </button>
+          <a class="btn btn--ghost" href="/products/">
+            <span>{hero.secondary}</span>
+            <span class="btn-dot"><Icon name="ph:arrow-right-light" /></span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><i></i>Scroll</div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {[0, 1].map(() => (
+        <div class="marquee-group">
+          {sectorMarquee.map((m) => (
+            <span class="marquee-item"><Icon name={m.icon} />{m.name}</span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <section class="section" id="sectors" aria-labelledby="sectors-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="display h2" id="sectors-title">Six sectors. One <em>partner.</em></h2>
+        <p class="lede" data-reveal>Open a sector to see the problem we solve and what we supply. <a class="link" href="/sectors/">See all sectors</a></p>
+      </div>
+      <div class="bento">
+        {sectors.map((s) => (
+          <div class={s.span} data-reveal>
+            <button class="sector-card" type="button" data-modal-open="sector" data-sector={s.id} aria-haspopup="dialog">
+              <div class="shell">
+                <div class="core spot">
+                  <span class="sector-icon"><Icon name={s.icon} /></span>
+                  <div>
+                    <h3 class="display h3">{s.name}</h3>
+                    <p class="body-soft" style="margin-top:12px">{s.line}</p>
+                  </div>
+                  <div class="foot">
+                    <span class="label">View sector</span>
+                    <span class="btn-dot"><Icon name="ph:arrow-up-right-light" /></span>
+                  </div>
+                </div>
+              </div>
+            </button>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="statement" aria-label="Our approach">
+    <div class="container">
+      <p aria-label={statement}>
+        {statementWords.map((w) => <span class="sw" aria-hidden="true">{w}</span>)}
+      </p>
+    </div>
+  </section>
+
+  <section class="reel" aria-labelledby="reel-title">
+    <div class="reel-pin">
+      <div class="container reel-head">
+        <h2 class="display h2" id="reel-title">Keys, locks and the system <em>behind them.</em></h2>
+        <a class="btn btn--ghost" href="/products/"><span>All {products.length} products</span><span class="btn-dot"><Icon name="ph:arrow-right-light" /></span></a>
+      </div>
+      <div class="reel-track">
+        {reel.map((p) => <ProductCard product={p} class="reel-card" />)}
+        <a class="reel-end" href="/products/" data-cursor="Open">
+          <span class="display h3">See the full range</span>
+          <span class="btn-dot"><Icon name="ph:arrow-right-light" /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee marquee--rev" aria-hidden="true">
+    <div class="marquee-track">
+      {[0, 1].map(() => (
+        <div class="marquee-group">
+          {productMarquee.map((m) => <span class="marquee-item small">{m}<i class="dot"></i></span>)}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="key-title">
+    <div class="container yebo">
+      <div class="yebo-copy">
+        <h2 class="display h2" id="key-title">Every key knows <em>who used it.</em></h2>
+        <p class="lede" data-reveal>Adekolme smart keys and locks keep a record of every use. You decide who can open what, and when. You see what happened afterwards.</p>
+        <ul class="features" data-reveal>
+          {keyFeatures.map((f) => (
+            <li>
+              <span class="sector-icon"><Icon name={f.icon} /></span>
+              <div><h3>{f.title}</h3><p>{f.text}</p></div>
+            </li>
+          ))}
+        </ul>
+        <p class="partner-line" data-reveal>{partner.line}</p>
+      </div>
+      <div class="key-stage" aria-hidden="true">
+        <div class="key-card">
+          <div class="face">
+            <div class="ring-art"></div>
+            <img class="key-float k1" src="/products/key-gen2-cut.png" alt="" width="531" height="356" />
+            <img class="key-float k2" src="/products/key-gen1-5-cut.png" alt="" width="315" height="388" />
+            <div class="tag">Every use, on record.<small>Smart keys and locks, managed from one place.</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section process-section" aria-labelledby="process-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="display h2" id="process-title">From first visit to <em>last audit.</em></h2>
+        <p class="lede" data-reveal>One team runs the whole job. <a class="link" href="/services/">How we work</a></p>
+      </div>
+      <ol class="process">
+        <span class="process-line" aria-hidden="true"><i></i></span>
+        {process.map((s, i) => (
+          <li class="process-step">
+            <span class="process-n">{String(i + 1).padStart(2, '0')}</span>
+            <div><h3 class="display">{s.title}</h3><p class="body-soft">{s.text}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" aria-labelledby="zenith-title">
+    <div class="container zenith-wrap">
+      <div class="zenith-media" data-wipe>
+        <video class="art" data-loop data-parallax="6" muted loop playsinline preload="metadata" poster={zenith.poster}>
+          <source src={zenith.loop} type="video/mp4" />
+        </video>
+        <button class="btn play" type="button" data-modal-open="video" data-video={zenith.video} data-poster={zenith.poster}>
+          <span>Watch the film</span>
+          <span class="btn-dot"><Icon name="ph:play-light" /></span>
+        </button>
+      </div>
+      <div class="zenith-copy">
+        <h2 class="display h2" id="zenith-title">{zenith.title}</h2>
+        <p class="lede" data-reveal>{zenith.body}</p>
+        <a class="link" href="/projects/" data-reveal>See projects</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" aria-label="Why Adekolme">
+    <div class="container">
+      <div class="pillars">
+        {pillars.map((p) => (
+          <div class="pillar" data-reveal>
+            <h3>{p.title}</h3>
+            <p class="body-soft">{p.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="container" data-reveal>
+      <div class="shell">
+        <div class="core">
+          <h2 class="display h2" id="cta-title">{cta.title}</h2>
+          <p class="lede">{cta.text}</p>
+          <div class="cta-contact">
+            <a href={`tel:${company.phoneRaw}`}><Icon name="ph:phone-light" />{company.phone}</a>
+            <a href={`mailto:${company.emailSales}`}><Icon name="ph:envelope-simple-light" />{company.emailSales}</a>
+          </div>
+          <div class="hero-actions">
+            <a class="btn" href="/contact/"><span>Contact details</span><span class="btn-dot"><Icon name="ph:arrow-up-right-light" /></span></a>
+            <a class="btn btn--ghost" href={company.catalogue} download><span>Download catalogue</span><span class="btn-dot"><Icon name="ph:download-simple-light" /></span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

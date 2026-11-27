@@ -1,0 +1,58 @@
+---
+// src/pages/sectors.astro
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import NextCta from '../components/NextCta.astro';
+import { sectors } from '../data/site';
+import { bySlug } from '../data/products';
+---
+
+<Base
+  title="Sectors | Adekolme Nigeria Limited"
+  description="How Adekolme supplies technology to telecoms, banking, oil and gas, facility management, retail and logistics in Nigeria."
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="display h1">Built around the <em>sector,</em> not the catalogue.</h1>
+      <p class="lede">Each sector has its own risks, rules and rhythm. Here is how we approach six of them, and the products we reach for first.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <nav class="sector-index" aria-label="Sectors">
+      {sectors.map((s, i) => <a href={`#${s.id}`} data-active={i === 0 ? 'true' : 'false'}>{s.name}</a>)}
+    </nav>
+
+    {sectors.map((s) => (
+      <section class="sector-block" id={s.id} aria-labelledby={`${s.id}-t`}>
+        <div class="heading" data-reveal>
+          <span class="sector-icon"><Icon name={s.icon} /></span>
+          <h2 class="display h2 no-split" id={`${s.id}-t`}>{s.name}</h2>
+          <p class="lede">{s.line}</p>
+        </div>
+        <div data-reveal>
+          <dl>
+            <div><dt>The challenge</dt><dd>{s.challenge}</dd></div>
+            <div><dt>What we supply</dt><dd>{s.supply}</dd></div>
+          </dl>
+          <p class="mini-title">Products we reach for first</p>
+          <ul class="mini-products">
+            {s.products.map((slug) => {
+              const p = bySlug(slug)!;
+              return (
+                <li>
+                  <a href={`/products/${p.slug}/`} data-cursor="View">
+                    <img src={`/products/${p.img}.webp`} alt="" width="64" height="64" loading="lazy" />
+                    <span>{p.name}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <NextCta title="See what we supply." text="Every product works with the same keys and the same management platform." href="/products/" label="Browse products" />
+</Base>

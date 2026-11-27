@@ -1,0 +1,10 @@
+---
+// src/components/Logo.astro
+interface Props {
+  height?: number;
+}
+const { height = 30 } = Astro.props;
+const width = Math.round((height * 1642) / 298);
+---
+
+<img src="/brand/adekolme-logo.webp" alt="Adekolme" width={width} height={height} decoding="async" style={`height:${height}px;width:auto`} />

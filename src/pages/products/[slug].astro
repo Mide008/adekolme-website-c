@@ -1,0 +1,87 @@
+---
+// src/pages/products/[slug].astro
+import { Icon } from 'astro-icon/components';
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import NextCta from '../../components/NextCta.astro';
+import { products, categories, bySlug } from '../../data/products';
+import { sectors, partner, company } from '../../data/site';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { slug: p.slug } }));
+}
+
+const { slug } = Astro.params;
+const p = bySlug(slug!)!;
+const cat = categories.find((c) => c.id === p.category)!;
+const idx = products.findIndex((x) => x.slug === p.slug);
+const prev = products[(idx - 1 + products.length) % products.length];
+const next = products[(idx + 1) % products.length];
+const related = products.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 3);
+const usedIn = sectors.filter((s) => s.products.includes(p.slug));
+---
+
+<Base title={`${p.name} | Adekolme`} description={`${p.summary} ${p.body.split('. ')[0]}.`} image={`/products/${p.img}.webp`}>
+  <section class="page-hero pd-hero">
+    <div class="container pd">
+      <div class="pd-copy">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/products/">Products</a><span>/</span><a href={`/products/#${cat.id}`}>{cat.name}</a></nav>
+        <h1 class="display h1 pd-title">{p.name}</h1>
+        <p class="lede">{p.summary}</p>
+        <p class="body-soft">{p.body}</p>
+        <p class="code-line">Product code <strong>{p.code}</strong></p>
+        <div class="hero-actions">
+          <button class="btn" type="button" data-modal-open="contact"><span>Ask about this product</span><span class="btn-dot"><Icon name="ph:phone-light" /></span></button>
+          <a class="btn btn--ghost" href={company.catalogue} download><span>Catalogue</span><span class="btn-dot"><Icon name="ph:download-simple-light" /></span></a>
+        </div>
+      </div>
+      <div class="pd-stage">
+        <div class="pd-img tilt" data-cursor="">
+          <img src={`/products/${p.img}.webp`} alt={p.name} width="640" height="640" />
+          <span class="glare" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container pd-details">
+      <div data-reveal>
+        <h2 class="display h3 no-split">Specification</h2>
+        <dl class="specs">
+          {p.specs.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+          <div><dt>Code</dt><dd>{p.code}</dd></div>
+        </dl>
+      </div>
+      <div data-reveal>
+        <h2 class="display h3 no-split">Where it is used</h2>
+        {usedIn.length ? (
+          <ul class="used">
+            {usedIn.map((s) => <li><a href={`/sectors/#${s.id}`}><Icon name={s.icon} />{s.name}</a></li>)}
+          </ul>
+        ) : (
+          <p class="body-soft">Suited to a wide range of sites. <a class="link" href="/sectors/">See the sectors we serve</a>.</p>
+        )}
+        <p class="partner-line" style="margin-top:32px">{partner.line}</p>
+      </div>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <h2 class="display h2 no-split" style="margin-bottom:40px" data-reveal>More in {cat.name.toLowerCase()}</h2>
+        <div class="pgrid">{related.map((r) => <ProductCard product={r} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="section" style="padding-top:0">
+    <div class="container pager">
+      <a href={`/products/${prev.slug}/`} class="pager-link"><Icon name="ph:arrow-left-light" /><span><small>Previous</small>{prev.name}</span></a>
+      <a href={`/products/${next.slug}/`} class="pager-link right"><span><small>Next</small>{next.name}</span><Icon name="ph:arrow-right-light" /></a>
+    </div>
+  </section>
+
+  <NextCta title="Want this on your site?" text="Call or email and we will advise on the right set for your sector." href="/contact/" label="Contact details" />
+</Base>

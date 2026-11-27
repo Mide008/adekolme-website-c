@@ -1,0 +1,17 @@
+---
+// src/pages/404.astro
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found | Adekolme" description="This page does not exist.">
+  <section class="page-hero" style="min-height:80dvh;display:grid;align-content:center">
+    <div class="container">
+      <h1 class="display h1">Off the <em>map.</em></h1>
+      <p class="lede">That page does not exist. The home page does.</p>
+      <div style="margin-top:32px">
+        <a class="btn" href="/"><span>Back home</span><span class="btn-dot"><Icon name="ph:arrow-left-light" /></span></a>
+      </div>
+    </div>
+  </section>
+</Base>

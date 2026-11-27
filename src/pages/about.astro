@@ -1,0 +1,55 @@
+---
+// src/pages/about.astro
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import NextCta from '../components/NextCta.astro';
+import { about, sectors, partner } from '../data/site';
+---
+
+<Base title="About | Adekolme Nigeria Limited" description="Adekolme Nigeria Limited is a Nigerian engineering and technology company specialising in smart security, asset accountability and intelligent access control.">
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="display h1">Engineering that <em>holds people accountable.</em></h1>
+      <p class="lede">{about.intro}</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container split">
+      <div class="prose" data-reveal>
+        {about.body.map((t) => <p>{t}</p>)}
+      </div>
+      <div class="about-aside" data-reveal>
+        <div class="shell"><div class="core" style="padding:28px">
+          <h2 class="display h3 no-split">Where we work</h2>
+          <ul class="used">
+            {sectors.map((s) => <li><a href={`/sectors/#${s.id}`}><Icon name={s.icon} />{s.name}</a></li>)}
+          </ul>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" aria-label="Principles">
+    <div class="container">
+      <div class="pillars">
+        {about.principles.map((p) => (
+          <div class="pillar" data-reveal><h3>{p.title}</h3><p class="body-soft">{p.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" aria-labelledby="partners-t">
+    <div class="container split">
+      <h2 class="display h2" id="partners-t">Global technology, <em>local hands.</em></h2>
+      <div class="prose" data-reveal>
+        <p>Our smart key and lock technology is engineered by Yebotech Smart Living Solutions, and Adekolme is its authorised representative in Nigeria. We choose proven international technology, then add what a product alone cannot: design for your site, installation, training and support from a team in Lagos.</p>
+        <p>That means you do not buy a box. You get a working system and a company that answers the phone when it matters.</p>
+        <p class="partner-line">{partner.line}</p>
+      </div>
+    </div>
+  </section>
+
+  <NextCta title="See the work and the range." text="Browse the products or watch a recent project from the air." href="/products/" label="Browse products" />
+</Base>

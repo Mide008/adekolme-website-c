@@ -1,0 +1,37 @@
+---
+// src/pages/projects.astro
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import NextCta from '../components/NextCta.astro';
+import { zenith } from '../data/site';
+---
+
+<Base title="Projects | Adekolme Nigeria Limited" description="A delivered Adekolme project for Zenith Bank in Lagos, shown from the air." image="/media/zenith-poster.jpg">
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="display h1">Work you can <em>see.</em></h1>
+      <p class="lede">Technology is easier to judge when you can see where it lives. Here is a recent project, filmed from the air.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container zenith-wrap">
+      <div class="zenith-media" data-wipe>
+        <video class="art" data-loop data-parallax="6" muted loop playsinline preload="metadata" poster={zenith.poster}>
+          <source src={zenith.loop} type="video/mp4" />
+        </video>
+        <button class="btn play" type="button" data-modal-open="video" data-video={zenith.video} data-poster={zenith.poster}>
+          <span>Watch the full film</span>
+          <span class="btn-dot"><Icon name="ph:play-light" /></span>
+        </button>
+      </div>
+      <div class="zenith-copy">
+        <h2 class="display h2" id="z-t">{zenith.title}</h2>
+        <p class="lede" data-reveal>{zenith.body}</p>
+        <p class="body-soft" data-reveal>More projects will appear here as our clients approve them. If you would like to speak to a client or visit an installation, call us and we will arrange it.</p>
+      </div>
+    </div>
+  </section>
+
+  <NextCta title="Have a site like this?" text="Tell us about it and we will advise." href="/sectors/" label="See the sectors" />
+</Base>

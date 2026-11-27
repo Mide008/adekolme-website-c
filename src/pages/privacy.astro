@@ -1,0 +1,35 @@
+---
+// src/pages/privacy.astro
+import Base from '../layouts/Base.astro';
+import { company } from '../data/site';
+---
+
+<Base title="Privacy policy | Adekolme Nigeria Limited" description="How Adekolme Nigeria Limited handles information on this website.">
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="display h1">Privacy <em>policy.</em></h1>
+      <p class="lede">Last updated 26 November 2026.</p>
+    </div>
+  </section>
+  <div class="container legal">
+    <h2>Who we are</h2>
+    <p>This website is run by {company.name}, {company.address}. You can reach us on {company.phone} or at {company.emailInfo}.</p>
+
+    <h2>What this website collects</h2>
+    <p>This website has no forms, no accounts and no advertising or analytics trackers. We do not ask you for personal information here and we do not set tracking cookies.</p>
+    <p>Our hosting provider, Vercel, keeps standard server logs that include your IP address, browser type and the pages requested. These logs are used to deliver the site, keep it secure and fix faults.</p>
+    <p>If you switch between light and dark theme, your choice is saved in your own browser so the site remembers it. This is stored on your device and is not sent to us.</p>
+
+    <h2>When you contact us</h2>
+    <p>If you call or email us, we receive the details you choose to share, such as your name, company, phone number and what you need. We use them to reply, prepare quotations and deliver any work you ask us to do. We keep them for as long as we need them for that purpose and for our records, and we do not sell them.</p>
+
+    <h2>Who else sees information</h2>
+    <p>Beyond our hosting provider, we share information only with people who help us serve you, such as suppliers or installers working on your project, and where the law requires it. Links to external services, for example Google Maps, take you to sites that have their own privacy practices.</p>
+
+    <h2>Your rights</h2>
+    <p>Under the Nigeria Data Protection Act 2023 you may ask us what personal information we hold about you, ask us to correct or delete it, and object to certain uses. You may also complain to the Nigeria Data Protection Commission. Write to {company.emailInfo} and we will respond.</p>
+
+    <h2>Changes</h2>
+    <p>If we add features that collect information, such as a contact form, we will update this page first and show the date above.</p>
+  </div>
+</Base>

@@ -1,0 +1,51 @@
+---
+// src/pages/services.astro
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import NextCta from '../components/NextCta.astro';
+import { services, process } from '../data/site';
+---
+
+<Base title="Services | Adekolme Nigeria Limited" description="System design, product supply, installation, commissioning, training and after sales support for smart access control in Nigeria.">
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="display h1">One team, <em>start to finish.</em></h1>
+      <p class="lede">We design the system, supply the products, install and commission them, train your people and support the installation afterwards.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="svc-grid">
+        {services.map((s) => (
+          <div class="shell" data-reveal>
+            <div class="core spot svc">
+              <span class="sector-icon"><Icon name={s.icon} /></span>
+              <h2 class="display h3 no-split">{s.title}</h2>
+              <p class="body-soft">{s.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section process-section" style="padding-top:0" aria-labelledby="process-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="display h2" id="process-title">How a project <em>runs.</em></h2>
+      </div>
+      <ol class="process">
+        <span class="process-line" aria-hidden="true"><i></i></span>
+        {process.map((s, i) => (
+          <li class="process-step">
+            <span class="process-n">{String(i + 1).padStart(2, '0')}</span>
+            <div><h3 class="display">{s.title}</h3><p class="body-soft">{s.text}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <NextCta title="Start with a site visit." text="Tell us where, and we will arrange a survey." href="/contact/" label="Contact details" />
+</Base>

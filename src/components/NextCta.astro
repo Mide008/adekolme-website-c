@@ -1,0 +1,26 @@
+---
+// src/components/NextCta.astro
+import { Icon } from 'astro-icon/components';
+interface Props {
+  title: string;
+  text?: string;
+  href: string;
+  label: string;
+}
+const { title, text, href, label } = Astro.props;
+---
+
+<section class="cta" aria-label="Next">
+  <div class="container" data-reveal>
+    <div class="shell">
+      <div class="core">
+        <h2 class="display h2">{title}</h2>
+        {text && <p class="lede">{text}</p>}
+        <div class="hero-actions">
+          <a class="btn" href={href}><span>{label}</span><span class="btn-dot"><Icon name="ph:arrow-up-right-light" /></span></a>
+          <button class="btn btn--ghost" type="button" data-modal-open="contact"><span>Talk to us</span><span class="btn-dot"><Icon name="ph:phone-light" /></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

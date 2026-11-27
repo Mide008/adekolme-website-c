@@ -1,0 +1,25 @@
+---
+// src/components/Footer.astro
+import { company, nav, legalNav } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-row">
+      <nav aria-label="Footer">
+        <a href="/">Home</a>
+        {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      </nav>
+      <div class="footer-contact">
+        <a href={`tel:${company.phoneRaw}`}>{company.phone}</a>
+        <a href={`mailto:${company.emailSales}`}>{company.emailSales}</a>
+      </div>
+    </div>
+    <div class="footer-row footer-sub">
+      <span>&copy; {company.year} {company.name}</span>
+      <nav aria-label="Legal">
+        {legalNav.map((n) => <a href={n.href}>{n.label}</a>)}
+      </nav>
+    </div>
+  </div>
+</footer>

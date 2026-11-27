@@ -1,0 +1,50 @@
+---
+// src/pages/contact.astro
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import { company } from '../data/site';
+---
+
+<Base title="Contact | Adekolme Nigeria Limited" description="Call or email Adekolme, or visit our office at HFP Eastline Complex, Lekki-Epe Expressway, Ajah, Lagos.">
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="display h1">Tell us the sector and the <em>site.</em></h1>
+      <p class="lede">Call or email. A sentence on what you need and where is enough to start.</p>
+    </div>
+  </section>
+
+  <div class="container contact-page">
+    <div class="ccards">
+      <div class="shell" data-reveal><div class="core spot ccard">
+        <Icon name="ph:phone-light" /><small>Call</small>
+        <a class="big" href={`tel:${company.phoneRaw}`}>{company.phone}</a>
+        <button class="btn btn--small btn--ghost" type="button" data-copy={company.phone}><span>Copy number</span><span class="btn-dot"><Icon name="ph:copy-light" /></span></button>
+      </div></div>
+      <div class="shell" data-reveal><div class="core spot ccard">
+        <Icon name="ph:envelope-simple-light" /><small>Sales and quotations</small>
+        <a class="big" href={`mailto:${company.emailSales}`}>{company.emailSales}</a>
+        <button class="btn btn--small btn--ghost" type="button" data-copy={company.emailSales}><span>Copy email</span><span class="btn-dot"><Icon name="ph:copy-light" /></span></button>
+      </div></div>
+      <div class="shell" data-reveal><div class="core spot ccard">
+        <Icon name="ph:envelope-simple-light" /><small>General enquiries</small>
+        <a class="big" href={`mailto:${company.emailInfo}`}>{company.emailInfo}</a>
+        <button class="btn btn--small btn--ghost" type="button" data-copy={company.emailInfo}><span>Copy email</span><span class="btn-dot"><Icon name="ph:copy-light" /></span></button>
+      </div></div>
+      <div class="shell wide" data-reveal><div class="core spot ccard">
+        <Icon name="ph:map-pin-light" /><small>Office</small>
+        <address class="big">{company.addressLines.map((l) => <span>{l}</span>)}</address>
+        <a class="btn btn--small" href={company.mapUrl} target="_blank" rel="noopener"><span>Open in Maps</span><span class="btn-dot"><Icon name="ph:arrow-up-right-light" /></span></a>
+      </div></div>
+    </div>
+    <p class="form-status" role="status" aria-live="polite" data-copy-status></p>
+
+    <div class="contact-extra" data-reveal>
+      <h2 class="display h3 no-split">Before you call</h2>
+      <p class="body-soft">It helps to know the sector, the number of sites and doors or cabinets involved, and whether the sites have mobile signal. Our catalogue lists every product with its code, so you can quote it back to us.</p>
+      <div class="hero-actions" style="margin-top:20px">
+        <a class="btn btn--ghost" href={company.catalogue} download><span>Download catalogue</span><span class="btn-dot"><Icon name="ph:download-simple-light" /></span></a>
+        <a class="btn btn--ghost" href="/products/"><span>Browse products</span><span class="btn-dot"><Icon name="ph:arrow-right-light" /></span></a>
+      </div>
+    </div>
+  </div>
+</Base>

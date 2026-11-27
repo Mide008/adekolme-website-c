@@ -1,0 +1,22 @@
+---
+// src/components/ProductCard.astro
+import { Icon } from 'astro-icon/components';
+import type { Product } from '../data/products';
+interface Props {
+  product: Product;
+  class?: string;
+}
+const { product: p, class: cls = '' } = Astro.props;
+---
+
+<a class={`pcard tilt ${cls}`} href={`/products/${p.slug}/`} data-category={p.category} data-cursor="View">
+  <div class="pcard-img">
+    <img src={`/products/${p.img}.webp`} alt={p.name} width="640" height="640" loading="lazy" decoding="async" />
+    <span class="glare" aria-hidden="true"></span>
+  </div>
+  <div class="pcard-body">
+    <h3>{p.name}</h3>
+    <p>{p.summary}</p>
+    <span class="pcard-foot"><span class="code">{p.code}</span><span class="btn-dot"><Icon name="ph:arrow-up-right-light" /></span></span>
+  </div>
+</a>
